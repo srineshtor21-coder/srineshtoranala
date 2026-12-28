@@ -8,7 +8,7 @@
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #0a4d3c 0%, #1a1a2e 50%, #16213e 100%);
+            background: linear-gradient(135deg, #132a2e 0%, #0f1b2d 50%, #0f1b2d 100%);
             color: #fff;
             padding: 2rem;
             min-height: 100vh;
@@ -16,20 +16,20 @@
         .container { max-width: 1400px; margin: 0 auto; }
         h1 {
             font-size: 3rem; margin-bottom: 3rem; text-align: center;
-            background: linear-gradient(45deg, #4ecca3, #6effc4);
+            background: linear-gradient(45deg, #9ccfb8, #cfe8dc);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
         .back-btn {
             display: inline-block; padding: 0.8rem 1.5rem;
-            background: linear-gradient(45deg, #4ecca3, #45b393);
+            background: linear-gradient(45deg, #9ccfb8, #17503f);
             color: #fff; text-decoration: none;
             border-radius: 50px; font-weight: 600;
             margin-bottom: 2rem; transition: all 0.3s;
         }
         .back-btn:hover {
             transform: translateY(-3px);
-            box-shadow: 0 10px 25px rgba(78, 204, 163, 0.4);
+            box-shadow: 0 10px 25px rgba(156, 207, 184, 0.4);
         }
         .doc-grid {
             display: grid;
@@ -39,16 +39,16 @@
         .doc-card {
             background: rgba(255, 255, 255, 0.08);
             padding: 2rem; border-radius: 15px;
-            border: 1px solid rgba(78, 204, 163, 0.2);
+            border: 1px solid rgba(156, 207, 184, 0.2);
             transition: all 0.3s;
         }
         .doc-card:hover {
             transform: translateY(-5px);
-            border-color: #4ecca3;
-            box-shadow: 0 10px 30px rgba(78, 204, 163, 0.2);
+            border-color: #9ccfb8;
+            box-shadow: 0 10px 30px rgba(156, 207, 184, 0.2);
         }
         .doc-card h3 {
-            color: #4ecca3;
+            color: #9ccfb8;
             margin-bottom: 1rem;
             font-size: 1.5rem;
         }
@@ -59,27 +59,28 @@
         .btn {
             display: inline-block;
             padding: 0.8rem 1.5rem;
-            background: rgba(78, 204, 163, 0.2);
-            color: #4ecca3;
+            background: rgba(156, 207, 184, 0.2);
+            color: #9ccfb8;
             text-decoration: none;
             border-radius: 50px;
-            border: 2px solid #4ecca3;
+            border: 2px solid #9ccfb8;
             font-weight: 600;
             transition: all 0.3s;
             margin-top: 0.5rem;
         }
         .btn:hover {
-            background: #4ecca3;
-            color: #0a4d3c;
+            background: #9ccfb8;
+            color: #132a2e;
         }
         .section-header {
-            color: #6effc4;
+            color: #cfe8dc;
             font-size: 2rem;
             margin: 3rem 0 2rem;
             padding-bottom: 0.5rem;
-            border-bottom: 2px solid rgba(78, 204, 163, 0.3);
+            border-bottom: 2px solid rgba(156, 207, 184, 0.3);
         }
     </style>
+<link rel="stylesheet" href="theme.css">
 </head>
 <body>
     <div class="container">
@@ -191,5 +192,7 @@
         </div>
 
     </div>
+<canvas id="bg" aria-hidden="true"></canvas>
+<script src="bg.js"></script>
 </body>
 </html>

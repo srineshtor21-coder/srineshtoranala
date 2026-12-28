@@ -1,406 +1,218 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Srinesh Toranala - Portfolio</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #0a4d3c 0%, #1a1a2e 50%, #16213e 100%);
-            color: #fff;
-            overflow-x: hidden;
-        }
-        nav {
-            position: fixed; top: 0; width: 100%;
-            background: rgba(10, 77, 60, 0.95);
-            backdrop-filter: blur(10px);
-            padding: 1rem 2rem; z-index: 1000;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
-        }
-        nav ul {
-            list-style: none; display: flex;
-            justify-content: center; gap: 2rem; flex-wrap: wrap;
-        }
-        nav li { position: relative; }
-        nav a {
-            color: #4ecca3; text-decoration: none;
-            font-weight: 600; transition: all 0.3s;
-            font-size: 0.9rem; display: block; padding: 0.5rem 0;
-        }
-        nav a:hover { color: #6effc4; transform: translateY(-2px); }
-        .dropdown { position: relative; }
-        .dropdown-content {
-            display: none; position: absolute; top: 100%; left: 0;
-            background: rgba(10, 77, 60, 0.98);
-            min-width: 200px;
-            box-shadow: 0 8px 16px rgba(0,0,0,0.3);
-            border-radius: 5px; padding: 0.5rem 0; margin-top: 0;
-        }
-        .dropdown:hover .dropdown-content { display: block; }
-        .dropdown-content a { padding: 0.8rem 1.5rem; display: block; }
-        .dropdown-content a:hover { background: rgba(78, 204, 163, 0.2); }
-        nav a { padding: 0.5rem 0.2rem; }
-        .section-divider {
-            width: 100%; height: 4px;
-            background: linear-gradient(90deg, transparent, #00d4ff, #0096ff, #00d4ff, transparent);
-            box-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
-            animation: glow 2s ease-in-out infinite;
-        }
-        @keyframes glow { 0%, 100% { opacity: 0.6; } 50% { opacity: 1; } }
-        section {
-            min-height: 100vh; padding: 6rem 2rem 2rem;
-            display: flex; align-items: center;
-            justify-content: center; flex-direction: column;
-            position: relative;
-        }
-        h1 {
-            font-size: 3.5rem; margin-bottom: 1rem;
-            background: linear-gradient(45deg, #4ecca3, #6effc4);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: fadeInUp 1s;
-        }
-        h2 { font-size: 2.5rem; margin-bottom: 2rem; color: #4ecca3; }
-        h3 { font-size: 1.8rem; color: #6effc4; margin-bottom: 1rem; }
-        p { font-size: 1.1rem; line-height: 1.8; max-width: 800px; margin-bottom: 1rem; }
-        #home {
-            background-image: url('home-bg.jpg');
-            background-size: cover; background-position: center;
-            background-attachment: fixed; position: relative;
-        }
-        #home::before {
-            content: ''; position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(10, 77, 60, 0.7);
-        }
-        .hero-content { text-align: center; animation: fadeIn 1.5s; position: relative; z-index: 1; }
-        .subtitle { font-size: 1.5rem; color: #6effc4; margin-bottom: 2rem; }
-        .quote {
-            font-style: italic; font-size: 1.3rem;
-            color: #a8e6cf; margin-top: 2rem;
-            padding: 1rem; border-left: 4px solid #4ecca3;
-        }
-        .btn {
-            display: inline-block; padding: 1rem 2rem; margin: 0.5rem;
-            background: linear-gradient(45deg, #4ecca3, #45b393);
-            color: #fff; text-decoration: none;
-            border-radius: 50px; font-weight: 600;
-            transition: all 0.3s; border: 2px solid transparent;
-        }
-        .btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 25px rgba(78, 204, 163, 0.4);
-            border-color: #6effc4;
-        }
-        .about-content {
-            display: flex; gap: 3rem; align-items: center;
-            max-width: 1200px; flex-wrap: wrap; justify-content: center;
-        }
-        .profile-image {
-            width: 300px; height: 300px; border-radius: 20px;
-            object-fit: cover; border: 4px solid #4ecca3;
-            box-shadow: 0 10px 40px rgba(78, 204, 163, 0.3);
-        }
-        .about-text { flex: 1; min-width: 300px; }
-        .social-links { display: flex; gap: 1rem; margin-top: 1.5rem; }
-        .social-btn {
-            width: 50px; height: 50px;
-            background: rgba(78, 204, 163, 0.2);
-            border: 2px solid #4ecca3; border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            transition: all 0.3s; color: #4ecca3;
-            text-decoration: none; font-size: 1.5rem;
-        }
-        .social-btn:hover {
-            background: #4ecca3; color: #0a4d3c;
-            transform: translateY(-5px);
-        }
-        .resume-display {
-            max-width: 800px; width: 100%;
-            background: #fff; border-radius: 15px;
-            overflow: hidden;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
-            margin-bottom: 2rem;
-        }
-        .resume-display img { width: 100%; height: auto; display: block; }
-        .ism-content {
-            max-width: 1000px;
-            background: rgba(255, 255, 255, 0.05);
-            padding: 3rem; border-radius: 15px;
-            border: 1px solid rgba(78, 204, 163, 0.2);
-        }
-        .blog-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 2rem; max-width: 1200px; width: 100%;
-        }
-        .blog-card {
-            background: rgba(255, 255, 255, 0.08);
-            padding: 2rem; border-radius: 15px;
-            border: 1px solid rgba(78, 204, 163, 0.2);
-            transition: all 0.3s; cursor: pointer;
-        }
-        .blog-card:hover {
-            transform: scale(1.05);
-            border-color: #4ecca3;
-        }
-        .about-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem; margin-top: 2rem;
-            max-width: 1200px; width: 100%;
-        }
-        .about-card {
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(10px); padding: 2rem;
-            border-radius: 15px;
-            border: 1px solid rgba(78, 204, 163, 0.2);
-            transition: all 0.3s;
-        }
-        .about-card:hover {
-            transform: translateY(-5px);
-            border-color: #4ecca3;
-            box-shadow: 0 10px 30px rgba(78, 204, 163, 0.2);
-        }
-        .mentor-content { max-width: 1000px; text-align: center; }
-        .mentor-profile {
-            display: flex; flex-direction: column;
-            align-items: center; gap: 2rem;
-        }
-        .mentor-image {
-            width: 250px; height: 250px;
-            border-radius: 20px; object-fit: cover;
-            border: 4px solid #4ecca3;
-            box-shadow: 0 10px 40px rgba(78, 204, 163, 0.3);
-        }
-        .mentor-bio {
-            background: rgba(255, 255, 255, 0.05);
-            padding: 2rem; border-radius: 10px; text-align: left;
-        }
-        .mentor-bio h4 {
-            color: #4ecca3; margin-bottom: 1rem; font-size: 1.5rem;
-        }
-        .contact-form { max-width: 600px; width: 100%; }
-        input, textarea {
-            width: 100%; padding: 1rem; margin-bottom: 1rem;
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(78, 204, 163, 0.3);
-            border-radius: 10px; color: #fff; font-size: 1rem;
-        }
-        input:focus, textarea:focus {
-            outline: none; border-color: #4ecca3;
-            background: rgba(255, 255, 255, 0.15);
-        }
-        textarea { min-height: 150px; resize: vertical; }
-        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(30px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        @media (max-width: 768px) {
-            h1 { font-size: 2.5rem; }
-            h2 { font-size: 2rem; }
-            nav ul { gap: 1rem; }
-            section { padding: 5rem 1rem 1rem; }
-            .profile-image { width: 250px; height: 250px; }
-            .mentor-image { width: 200px; height: 200px; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Srinesh Toranala</title>
+<style>
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{color:#fff;line-height:1.7;font-size:1.1rem}
+nav{position:sticky;top:0;padding:1rem;display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap}
+a{color:var(--accent)}
+nav a{text-decoration:none}
+section{max-width:900px;margin:auto;padding:4rem 1.5rem}
+h1{font-size:clamp(2.4rem,7vw,4rem);line-height:1.1}
+h2{margin-bottom:1rem}
+.btn{display:inline-block;color:#fff;padding:.6rem 1.2rem;margin:1rem .5rem 0 0;text-decoration:none}
+article{border-top:1px solid var(--surface);padding:1.5rem 0}
+input,textarea{width:100%;padding:.8rem;margin-top:.5rem;font:inherit;color:#fff;background:var(--surface);border:1px solid var(--accent);border-radius:6px}
+button.btn{border:0;font:inherit;cursor:pointer}
+#out{margin-top:1rem;min-height:4rem}
+#bar{height:10px;width:0;background:var(--accent);transition:width .4s}
+img{width:180px;height:180px;object-fit:cover;border-radius:50%;float:right;margin:0 0 1rem 1.5rem}
+header{background:linear-gradient(#0f1b2da6,#10342fcc),url('home-bg.jpg') center/cover}
+.chips{margin-top:.8rem;font-size:.95rem}
+.chips button{font:inherit;color:#fff;background:none;border:1px solid var(--accent);border-radius:20px;padding:.2rem .8rem;margin:.3rem;cursor:pointer}
+.tiers{display:flex;gap:1rem;margin-top:1.2rem;text-align:center}
+.tiers div{flex:1;padding:.8rem;border:1px solid #9ccfb855;border-radius:8px;transition:.3s}
+.tiers div.on{background:var(--green);border-color:var(--accent);transform:translateY(-6px)}
+input[type=range]{padding:0;accent-color:var(--accent)}
+#save{font-size:1.5rem;margin-top:1rem}
+#mentor,#about{overflow:auto}
+#split{height:170vh}
+.pin{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;--p:1}
+.pin svg{width:min(800px,94vw)}
+.pin path{fill:none;stroke:var(--accent);stroke-width:2;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--p))}
+.pin circle{fill:var(--accent)}.pin text{fill:#fff;font-size:24px;text-anchor:middle;opacity:var(--p)}
+.pin p{opacity:var(--p)}
+.trace{position:relative;max-width:900px;height:1px;margin:auto;background:#9ccfb844;transform:scaleX(0);transition:transform 1.2s ease}
+.trace.seen{transform:scaleX(1)}
+.trace::after{content:'';position:absolute;top:-4px;left:0;width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+.trace.seen::after{animation:run 2.2s ease forwards}
+@keyframes run{to{left:calc(50% - 4px)}}
+@media(prefers-reduced-motion:reduce){#split{height:auto}.pin{position:static;height:auto}.trace{transform:none;transition:none}.trace::after{animation:none!important}}
+nav{z-index:100}
+.brand{position:absolute;left:1.5rem;top:1rem;font-family:var(--head);font-weight:600}
+@media(max-width:800px){.brand{position:static}}
+#prog{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--accent)}
+nav a.here{border-bottom:2px solid var(--accent)}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.note{opacity:.55;margin-top:.3rem;font-size:.95rem}
+blockquote{text-align:center;font:italic 1.5rem var(--head);color:var(--accent)}
+#split{height:140vh}
+.trace.seen::after{animation:run 30s linear infinite}
+@keyframes run{0%{left:0;opacity:1}8%,96%{left:calc(50% - 4px);opacity:1}100%{left:calc(50% - 4px);opacity:0}}
+header{min-height:calc(100vh - 62px);display:flex;align-items:center}
+header>section{width:100%}
+#split{height:auto;padding-top:2.5rem;padding-bottom:2.5rem;text-align:center}
+#split svg{width:100%;overflow:visible}
+#split circle{fill:var(--accent)}
+#split text{fill:#fff;font-size:22px;text-anchor:middle}
+#packet text{font-size:17px;fill:#0f1b2d}
+#packet rect{fill:var(--accent)}
+.wire{fill:none;stroke:#9ccfb855;stroke-width:2;stroke-dasharray:6 8;animation:flow 1s linear infinite}
+.wire.lit{stroke:var(--accent);stroke-width:3}
+.node rect{fill:#132a2e;stroke:#9ccfb866;transition:.3s}
+.node.lit rect{fill:var(--green);stroke:var(--accent);filter:drop-shadow(0 0 10px #9ccfb8)}
+@keyframes flow{to{stroke-dashoffset:-14}}
+@media(prefers-reduced-motion:reduce){.wire{animation:none}}
+#split+.trace{margin-top:0}
+</style>
+<link rel="stylesheet" href="theme.css">
 </head>
-<body>
-    <nav>
-        <ul>
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About Me</a></li>
-            <li><a href="#resume">Résumé</a></li>
-            <li><a href="#ism">About ISM</a></li>
-            <li><a href="#blogs">Blogs</a></li>
-            <li class="dropdown">
-                <a href="#research">Research ▾</a>
-                <div class="dropdown-content">
-                    <a href="research-articles.html">Research Articles</a>
-                    <a href="research-assessments.html">Research Assessments</a>
-                    <a href="research-interviews.html">Research Interviews</a>
-                </div>
-            </li>
-            <li><a href="#mentor">Mentor</a></li>
-            <li class="dropdown">
-                <a href="#projects">Projects ▾</a>
-                <div class="dropdown-content">
-                    <a href="original-work.html">Original Work</a>
-                    <a href="final-product.html">Final Product</a>
-                </div>
-            </li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-    </nav>
+<body id="top">
+<canvas id="bg" aria-hidden="true"></canvas>
+<nav><a class="brand" href="#top">Srinesh Toranala</a><div id="prog"></div><a href="#projects">Projects</a><a href="#about">About me</a><a href="#mentor">Mentor</a><a href="resume.pdf">Résumé</a><a href="ism.html">ISM</a><a href="#contact">Contact</a></nav>
 
-    <section id="home">
-        <div class="hero-content">
-            <h1>Srinesh Toranala</h1>
-            <p class="subtitle">Artificial Intelligence & Sustainability</p>
-            <p style="max-width: 700px;">High School Student | AI Research | Green AI & Sustainability</p>
-            <div>
-                <a href="#about" class="btn">About Me</a>
-                <a href="#contact" class="btn">Contact</a>
-            </div>
-            <p class="quote">"Let us make our future now, and let us make our dreams tomorrow's reality." - Malala Yousafzai</p>
-        </div>
-    </section>
+<header><section>
+<h1>Srinesh Toranala</h1>
+<p>I build AI that does the same job with less energy.</p>
+<h2 style="margin-top:3rem">Try the idea: which model does your prompt need?</h2>
+<input id="q" aria-label="Your prompt" placeholder="Type a question, like: what is a watt?">
+<p class="note"><small>A simplified keyword-and-length illustration of GreenInfer’s routing, using its per-query energy estimates.</small></p>
+<div class="chips">Try one: <button data-p="What is a watt?">Simple fact</button><button data-p="Explain how solar panels work">Explanation</button><button data-p="Debug this Python code">Coding</button></div>
+<div class="tiers"><div data-t="Small">Small<br><small>0.9 mWh</small></div><div data-t="Medium">Medium<br><small>3.8 mWh</small></div><div data-t="Large">Large<br><small>48 mWh</small></div></div>
+<div id="out" aria-live="polite"></div>
+<div id="bar"></div>
+</section></header>
+<section id="split"><h2>One prompt, three possible paths</h2>
+<svg viewBox="0 0 800 300" role="img" aria-label="Example prompts routed to small, medium or large models">
+<path class="wire" d="M400 40C400 150 130 110 130 220"/><path class="wire" d="M400 40V220"/><path class="wire" d="M400 40C400 150 670 110 670 220"/>
+<circle cx="400" cy="40" r="10"/>
+<g class="node"><rect x="55" y="220" width="150" height="56" rx="8"/><text x="130" y="255">Small</text></g>
+<g class="node"><rect x="325" y="220" width="150" height="56" rx="8"/><text x="400" y="255">Medium</text></g>
+<g class="node"><rect x="595" y="220" width="150" height="56" rx="8"/><text x="670" y="255">Large</text></g>
+<g id="packet"><rect x="-105" y="-18" width="210" height="36" rx="18"/><text y="6"></text></g></svg></section>
 
-    <div class="section-divider"></div>
 
-    <section id="about">
-        <h2>About Srinesh Toranala</h2>
-        <div class="about-content">
-            <img src="profile.jpg" alt="Srinesh Toranala" class="profile-image">
-            <div class="about-text">
-                <p>As an Independent Study and Mentorship (ISM) student, I aim to design and develop sustainable AI solutions that benefit various industries while reducing environmental impact. My focus is on Green AI—optimizing artificial intelligence systems to consume less energy through prompt engineering and model efficiency. I'm committed to upholding high standards of professionalism as I expand my network by engaging with and learning from professionals in the AI and sustainability fields.</p>
-                <div class="social-links">
-                    <a href="https://www.linkedin.com/in/srinesh-toranala-71a319380/" class="social-btn" target="_blank" title="LinkedIn">
-                        <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-                        </svg>
-                    </a>
-                    <a href="/cdn-cgi/l/email-protection#6734150e0902140f330815555627000a060e0b4904080a" class="social-btn" title="Email">
-                        <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M12 12.713l-11.985-9.713h23.97l-11.985 9.713zm0 2.574l-12-9.725v15.438h24v-15.438l-12 9.725z"/>
-                        </svg>
-                    </a>
-                </div>
-                <a href="#projects" class="btn" style="margin-top: 1.5rem;">Explore My Projects</a>
-            </div>
-        </div>
-    </section>
+<section id="projects">
+<h2>Projects</h2>
+<article>
+<h3>GreenInfer</h3>
+<p>A framework that scores each prompt’s complexity and routes it to a small, medium or large model.</p>
+<a class="btn" href="final-product.html">How it works</a><a class="btn" href="https://github.com/srineshtor21-coder/GreenInfer">Code</a>
+</article>
+<article>
+<h3>Energy Saver AI prompt optimizer</h3>
+<p>A T5-based tool that shortens prompts to cut computation.</p>
+<a class="btn" href="original-work.html">Read more</a><a class="btn" href="https://github.com/srineshtor21-coder/Green-Prompts-Optimizer">Code</a>
+</article>
+</section>
 
-    <div class="section-divider"></div>
+<div class="trace" aria-hidden="true"></div>
+<section id="impact"><h2>What routing could save</h2>
+<label for="n">Prompts per day: <b id="nv"></b></label><input id="n" type="range" min="1000" max="1000000" step="1000" value="100000">
+<p id="save" aria-live="polite"></p><p><small>Estimate only. Assumes 55% small, 30% medium and 15% large, compared with always using the large model.</small></p></section>
 
-    <section id="resume">
-        <h2>Résumé</h2>
-        <div class="resume-display">
-            <img src="resume-image.jpg" alt="Srinesh Toranala Resume">
-        </div>
-        <a href="resume.pdf" class="btn" download>Download PDF of My Resume</a>
-    </section>
+<div class="trace" aria-hidden="true"></div>
+<section id="about">
+<img src="profile.jpg" alt="Srinesh Toranala">
+<h2>About me</h2>
+<p>I’m a high school student in Frisco, Texas, and I care about a practical question: how much energy does AI really need for the job in front of it? That question led me to build a prompt optimizer and then GreenInfer, which sends each prompt to a model sized for it.</p>
+<p>Through the Independent Study and Mentorship program, I studied Green AI with Marta Adamska, a sustainable AI researcher at Lancaster University. I want to keep building AI that is useful without being wasteful.</p>
+<a class="btn" href="https://www.linkedin.com/in/srinesh-toranala-71a319380/">LinkedIn</a><a class="btn" href="https://github.com/srineshtor21-coder">GitHub</a>
+</section>
 
-    <div class="section-divider"></div>
+<div class="trace" aria-hidden="true"></div>
+<section id="mentor"><img src="mentor.jpg" alt="Marta Adamska"><h2>My mentor</h2>
+<h3>Marta Adamska</h3><p>Marta Adamska is a Sustainable AI Researcher at Lancaster University in the United Kingdom. She specializes in the intersection of machine learning and sustainability, with a particular focus on Transformer architectures and generative models. Her research examines the energy consumption of Large Language Models (LLMs) and contributes to national-level reporting of ICT carbon footprint in the UK.</p><p style="margin-top: 1rem;">Ms. Adamska has a strong technical background in Python, SQL, and data analysis, and she has held research and test engineering roles that reflect her expertise in both academic and applied technology settings. She earned her Bachelor's degree in Computer Science from Lancaster University and continues her academic and research journey there as a postgraduate researcher.</p><p style="margin-top: 1rem;">Her work directly aligns with my interest in artificial intelligence and sustainable technology, making her mentorship especially valuable as I explore the environmental impacts of AI systems and responsible innovation in tech.</p></section>
 
-    <section id="ism">
-        <h2>About ISM</h2>
-        <div class="ism-content">
-            <p>Frisco ISD's Independent Study and Mentorship program is a program for which students must apply, interview, and be recommended during their junior and/or senior year.</p>
-            <p>Gifted and high achieving students focus their study on a topic or career of their choice. They develop a research portfolio that has a collection of resources including interviews and observations with people who work in their chosen field or topic of study.</p>
-            <p>Students work on time management, communication, research, goal setting, various soft skills, and presentation skills with mentors at their mentorship, students gain "real world" experience and also to create an advanced product related to their topic.</p>
-            <p>Students progressively give longer speech presentations and will give a formal presentation of their product and mentorship in May. Students leave the ISM experience knowing more about their chosen profession and whether or not that profession is the life and career path they desire to choose as they prepare to enter college.</p>
-            <p>For more information about the program, visit the <a href="https://www.friscoisd.org/departments/independent-study-mentorship/home" style="color: #4ecca3;">Frisco ISD ISM website.</a></p>
-        </div>
-    </section>
+<div class="trace" aria-hidden="true"></div>
+<section><blockquote>"Let us make our future now, and let us make our dreams tomorrow's reality." - Malala Yousafzai</blockquote></section>
+<section id="contact">
+<h2>Contact</h2>
+<form action="https://formsubmit.co/SrineshTor21@gmail.com" method="POST">
+<input name="name" placeholder="Name" aria-label="Name" required>
+<input type="email" name="email" placeholder="Email" aria-label="Email" required>
+<textarea name="message" placeholder="Message" aria-label="Message" rows="4" required></textarea>
+<button class="btn">Send message</button>
+</form>
+</section>
 
-    <div class="section-divider"></div>
-
-    <section id="blogs">
-        <h2>ISM Blogs</h2>
-        <div class="blog-grid">
-            <div class="blog-card">
-                <h3>Continuing the Journey Towards my Final Product</h3>
-                <p><em>February 2nd, 2026</em></p>
-                <p>Last week, I used the snow days to continue to work on my Original Work tweaking it to work a lot more efficiently and be more accessible for users. I added a lot more features and turned it into a Github page to work much faster...</p>
-                <a href="blogs.html" class="btn">Read More</a>
-            </div>
-            <div class="blog-card">
-                <h3>Starting the future today</h3>
-                <p><em>September 9th, 2025</em></p>
-                <p>I have learned so much about professional writing and researching in the past few weeks of ISM. I started this year knowing I wanted a career in AI, but I had no idea what that would look like until the career outlook assignment...</p>
-                <a href="blogs.html" class="btn">Read More</a>
-            </div>
-        </div>
-        <a href="blogs.html" class="btn" style="margin-top: 2rem;">View All Blogs</a>
-    </section>
-
-    <div class="section-divider"></div>
-
-    <section id="research">
-        <h2>Research</h2>
-        <div class="about-grid">
-            <div class="about-card">
-                <h3>Research Articles</h3>
-                <p>Explore my collection of research articles on AI and sustainable technology, including studies on green AI, climate change solutions, and energy-efficient computing.</p>
-                <a href="research-articles.html" class="btn">View Articles</a>
-            </div>
-            <div class="about-card">
-                <h3>Research Assessments</h3>
-                <p>Detailed analyses of academic papers on green AI, deep learning, and environmental applications. Organized by marking period with key findings and insights.</p>
-                <a href="research-assessments.html" class="btn">View Assessments</a>
-            </div>
-            <div class="about-card">
-                <h3>Research Interviews</h3>
-                <p>Insights from interviews with professionals in computer science, engineering, and AI fields, including researchers from Google, Google DeepMind, and academia.</p>
-                <a href="research-interviews.html" class="btn">View Interviews</a>
-            </div>
-        </div>
-    </section>
-
-    <div class="section-divider"></div>
-
-    <section id="mentor">
-        <h2>My Mentor</h2>
-        <div class="mentor-content">
-            <div class="mentor-profile">
-                <img src="mentor.jpg" alt="Marta Adamska" class="mentor-image">
-                <div>
-                    <h3>Marta Adamska</h3>
-                    <p style="color: #6effc4; margin-bottom: 2rem; font-size: 1.2rem;">Sustainable AI Researcher at Lancaster University</p>
-                </div>
-            </div>
-            <div class="mentor-bio">
-                <h4>About My Mentor</h4>
-                <p>Marta Adamska is a Sustainable AI Researcher at Lancaster University in the United Kingdom. She specializes in the intersection of machine learning and sustainability, with a particular focus on Transformer architectures and generative models. Her research examines the energy consumption of Large Language Models (LLMs) and contributes to national-level reporting of ICT carbon footprint in the UK.</p>
-                <p style="margin-top: 1rem;">Ms. Adamska has a strong technical background in Python, SQL, and data analysis, and she has held research and test engineering roles that reflect her expertise in both academic and applied technology settings. She earned her Bachelor's degree in Computer Science from Lancaster University and continues her academic and research journey there as a postgraduate researcher.</p>
-                <p style="margin-top: 1rem;">Her work directly aligns with my interest in artificial intelligence and sustainable technology, making her mentorship especially valuable as I explore the environmental impacts of AI systems and responsible innovation in tech.</p>
-            </div>
-        </div>
-    </section>
-
-    <div class="section-divider"></div>
-
-    <section id="projects">
-        <h2>Projects</h2>
-        <div class="about-grid">
-            <div class="about-card">
-                <h3>Energy Saver AI - Prompt Optimizer</h3>
-                <p><strong>Original Work Project</strong></p>
-                <p>An AI-driven application that analyzes and optimizes user prompts to reduce computational load and energy consumption. Built with T5 transformer model, measures energy savings using Zeus library, and includes web interface for accessibility.</p>
-                <p style="margin-top: 1rem;"><em>Tools: Python, PyTorch, Transformers, Flask, DistilBERT</em></p>
-                <a href="original-work.html" class="btn" style="margin-top: 1rem;">Learn More</a>
-            </div>
-
-            <div class="about-card">
-                <h3>GreenInfer - Green AI Framework</h3>
-                <p><strong>Final Product Project - ✅ Completed</strong></p>
-                <p>A production-ready green orchestration framework that routes prompts to optimal model tiers, achieving up to 97% energy reduction. Includes complexity scoring, carbon-aware routing, and real-time energy tracking across 5,000+ users.</p>
-                <p style="margin-top: 1rem;"><em>Status: Launched & Deployed</em></p>
-                <a href="final-product.html" class="btn" style="margin-top: 1rem;">View Project</a>
-            </div>
-        </div>
-    </section>
-
-    <div class="section-divider"></div>
-
-    <section id="contact">
-        <h2>Contact Me</h2>
-        <p style="margin-bottom: 2rem; text-align: center;">The fastest way to contact me is by email: <a href="/cdn-cgi/l/email-protection#7c2f0e1512190f1428130e4e4d3c1b111d1510521f1311" style="color: #4ecca3;"><span class="__cf_email__" data-cfemail="c291b0abaca7b1aa96adb0f0f382a5afa3abaeeca1adaf">[email&#160;protected]</span></a></p>
-        <form class="contact-form" action="https://formsubmit.co/SrineshTor21@gmail.com" method="POST">
-            <input type="text" name="name" placeholder="Name" required>
-            <input type="email" name="email" placeholder="Email" required>
-            <textarea name="message" placeholder="Message" required></textarea>
-            <input type="hidden" name="_subject" value="New message from portfolio website!">
-            <input type="hidden" name="_captcha" value="false">
-            <button type="submit" class="btn" style="width: 100%; margin: 0;">Send Message</button>
-        </form>
-    </section>
-
-    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
+<script>
+const q=document.getElementById('q'),out=document.getElementById('out'),bar=document.getElementById('bar');
+q.addEventListener('input',()=>{
+  const t=q.value.trim(), words=t.split(/\s+/).length;
+  if(!t){out.textContent='';bar.style.width=0;return}
+  const [name,e]=/prove|debug|code|design|optimi[sz]e|derive/i.test(t)||words>40?['Large',48]
+    :/explain|why|how|compare|analy/i.test(t)||words>15?['Medium',3.8]:['Small',0.9];
+  out.textContent=`${name} model, about ${e} mWh (${Math.round((1-e/48)*100)}% less than always using the large one)`;
+  bar.style.width=(e/48*100)+'%';
+});
+</script>
+<script>
+document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{q.value=b.dataset.p;q.dispatchEvent(new Event('input'))});
+q.addEventListener('input',()=>document.querySelectorAll('.tiers div').forEach(d=>d.classList.toggle('on',out.textContent.startsWith(d.dataset.t))));
+const n=document.getElementById('n'),save=()=>{
+  const v=+n.value, kwh=v*(48-(.55*.9+.3*3.8+.15*48))/1e6;
+  document.getElementById('nv').textContent=v.toLocaleString();
+  document.getElementById('save').textContent=`About ${kwh.toFixed(1)} kWh saved per day`;
+};
+n.oninput=save;save();
+</script>
+<script>
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wires=document.querySelectorAll('.wire'),nodes=document.querySelectorAll('.node'),
+  packet=document.getElementById('packet'),label=packet.querySelector('text'),
+  jobs=[['What is a watt?',0],['Explain solar panels',1],['Define “carbon”',0],['Debug my Python',2],['Compare two methods',1]];
+let start=0,job=0;
+function fly(t){
+  start=start||t;
+  const f=(t-start)/2600,[text,i]=jobs[job],w=wires[i],k=Math.min(1,f/.75);
+  const pt=w.getPointAtLength(k*k*(3-2*k)*w.getTotalLength());
+  label.textContent=text;
+  packet.setAttribute('transform',`translate(${pt.x} ${pt.y})`);
+  packet.style.opacity=f<.75?1:0;
+  nodes.forEach((n,j)=>n.classList.toggle('lit',j===i&&f>=.72));
+  wires.forEach((l,j)=>l.classList.toggle('lit',j===i));
+  if(f>=1){start=t;job=(job+1)%jobs.length}
+  requestAnimationFrame(fly);
+}
+if(still)packet.style.display='none';else requestAnimationFrame(fly);
+const see=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('seen')));
+document.querySelectorAll('.trace').forEach(t=>see.observe(t));
+</script>
+<script>
+const links=[...document.querySelectorAll('nav a[href^="#"]:not(.brand)')];
+addEventListener('scroll',()=>{
+  document.getElementById('prog').style.width=scrollY/(document.body.scrollHeight-innerHeight)*100+'%';
+  links.forEach(a=>{const r=document.querySelector(a.hash).getBoundingClientRect();a.classList.toggle('here',r.top<innerHeight/2&&r.bottom>innerHeight/2)});
+},{passive:true});
+const c=document.getElementById('bg'),x=c.getContext('2d'),mouse={x:-999,y:-999};
+let dots=[];
+function size(){
+  c.width=innerWidth;c.height=innerHeight;
+  dots=Array.from({length:Math.min(80,innerWidth*innerHeight/18000|0)},()=>({x:Math.random()*c.width,y:Math.random()*c.height,a:Math.random()-.5,b:Math.random()-.5}));
+}
+function line(p,q,max,strength){
+  const d=Math.hypot(p.x-q.x,p.y-q.y);
+  if(d<max){x.strokeStyle=`rgba(156,207,184,${(1-d/max)*strength})`;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke()}
+}
+function paint(){
+  x.clearRect(0,0,c.width,c.height);x.fillStyle='rgba(156,207,184,.35)';
+  dots.forEach((p,i)=>{
+    if(!still){p.x=(p.x+p.a*.4+c.width)%c.width;p.y=(p.y+p.b*.4+c.height)%c.height}
+    x.fillRect(p.x-1,p.y-1,2,2);
+    for(let j=i+1;j<dots.length;j++)line(p,dots[j],120,.14);
+    line(p,mouse,180,.5);
+  });
+  if(!still)requestAnimationFrame(paint);
+}
+addEventListener('mousemove',e=>{mouse.x=e.clientX;mouse.y=e.clientY});
+document.addEventListener('mouseleave',()=>{mouse.x=mouse.y=-999});
+addEventListener('resize',()=>{size();if(still)paint()});
+size();paint();
+</script>
+</body>
+</html>

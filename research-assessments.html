@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Research Assessments - Srinesh Toranala</title>
+    <title>Research Article Annotations - Srinesh Toranala</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #0a4d3c 0%, #1a1a2e 50%, #16213e 100%);
+            background: linear-gradient(135deg, #132a2e 0%, #0f1b2d 50%, #0f1b2d 100%);
             color: #fff;
             padding: 2rem;
             min-height: 100vh;
@@ -18,14 +18,14 @@
             font-size: 3rem;
             margin-bottom: 3rem;
             text-align: center;
-            background: linear-gradient(45deg, #4ecca3, #6effc4);
+            background: linear-gradient(45deg, #9ccfb8, #cfe8dc);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
         .back-btn {
             display: inline-block;
             padding: 0.8rem 1.5rem;
-            background: linear-gradient(45deg, #4ecca3, #45b393);
+            background: linear-gradient(45deg, #9ccfb8, #17503f);
             color: #fff;
             text-decoration: none;
             border-radius: 50px;
@@ -35,15 +35,15 @@
         }
         .back-btn:hover {
             transform: translateY(-3px);
-            box-shadow: 0 10px 25px rgba(78, 204, 163, 0.4);
+            box-shadow: 0 10px 25px rgba(156, 207, 184, 0.4);
         }
         .mp-section {
             margin-top: 3rem;
             padding-top: 2rem;
-            border-top: 2px solid rgba(78, 204, 163, 0.3);
+            border-top: 2px solid rgba(156, 207, 184, 0.3);
         }
         .mp-section h2 {
-            color: #6effc4;
+            color: #cfe8dc;
             margin-bottom: 2rem;
             font-size: 2rem;
         }
@@ -57,27 +57,27 @@
             background: rgba(255, 255, 255, 0.08);
             padding: 2rem;
             border-radius: 15px;
-            border: 1px solid rgba(78, 204, 163, 0.2);
+            border: 1px solid rgba(156, 207, 184, 0.2);
             transition: all 0.3s;
         }
         .assessment-card:hover {
             transform: translateY(-5px);
-            border-color: #4ecca3;
-            box-shadow: 0 10px 30px rgba(78, 204, 163, 0.2);
+            border-color: #9ccfb8;
+            box-shadow: 0 10px 30px rgba(156, 207, 184, 0.2);
         }
         .assessment-card h3 {
-            color: #4ecca3;
+            color: #9ccfb8;
             margin-bottom: 1rem;
             font-size: 1.5rem;
         }
         .assessment-card .date {
-            color: #6effc4;
+            color: #cfe8dc;
             font-style: italic;
             margin-bottom: 1rem;
             font-size: 0.95rem;
         }
         .assessment-card .subject {
-            color: #a8e6cf;
+            color: #cfe8dc;
             margin-bottom: 1rem;
             font-weight: 600;
         }
@@ -88,33 +88,34 @@
         .btn {
             display: inline-block;
             padding: 0.8rem 1.5rem;
-            background: rgba(78, 204, 163, 0.2);
-            color: #4ecca3;
+            background: rgba(156, 207, 184, 0.2);
+            color: #9ccfb8;
             text-decoration: none;
             border-radius: 50px;
-            border: 2px solid #4ecca3;
+            border: 2px solid #9ccfb8;
             font-weight: 600;
             transition: all 0.3s;
             margin-top: 0.5rem;
         }
         .btn:hover {
-            background: #4ecca3;
-            color: #0a4d3c;
+            background: #9ccfb8;
+            color: #132a2e;
         }
         .highlight {
-            background: rgba(78, 204, 163, 0.2);
+            background: rgba(156, 207, 184, 0.2);
             padding: 1rem;
             border-radius: 10px;
             margin: 1rem 0;
-            border-left: 3px solid #4ecca3;
+            border-left: 3px solid #9ccfb8;
         }
     </style>
+<link rel="stylesheet" href="theme.css">
 </head>
 <body>
     <div class="container">
-        <a href="index.html#research" class="back-btn">← Back to Home</a>
+        <a href="ism.html#research" class="back-btn">← Back to Home</a>
         
-        <h1>Research Assessments</h1>
+        <h1>Research Article Annotations</h1>
 
         <!-- MP1 Assessments -->
         <div class="mp-section">
@@ -258,5 +259,7 @@
             </div>
         </div>
     </div>
+<canvas id="bg" aria-hidden="true"></canvas>
+<script src="bg.js"></script>
 </body>
 </html>
